@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入完了</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>完了画面</h2>
+
+    <p>ご購入ありがとうございました。</p>
+
+    <table>
+        <tr>
+            <th>注文番号</th>
+            <td th:text="${order != null ? order.id : ''}">1</td>
+        </tr>
+        <tr>
+            <th>注文日時</th>
+            <td th:text="${order != null ? #temporals.format(order.createdAt, 'yyyy/MM/dd HH:mm') : ''}">2026/04/16 12:00</td>
+        </tr>
+        <tr>
+            <th>お名前</th>
+            <td th:text="${orderForm != null ? orderForm.name : ''}">名前</td>
+        </tr>
+        <tr>
+            <th>配送先住所</th>
+            <td th:text="${orderForm != null ? orderForm.address : ''}">住所</td>
+        </tr>
+        <tr>
+            <th>アパート名等</th>
+            <td th:text="${orderForm != null ? orderForm.apartmentName : ''}">アパート名</td>
+        </tr>
+        <tr>
+            <th>カード情報</th>
+            <td th:text="${orderForm != null ? orderForm.cardInfo : ''}">**** **** **** 1234</td>
+        </tr>
+        <tr>
+            <th>購入点数</th>
+            <td th:text="${totalCount != null ? totalCount : 0}">0</td>
+        </tr>
+        <tr>
+            <th>合計金額（税込）</th>
+            <td>¥<span th:text="${totalTaxAmount != null ? totalTaxAmount : 0}">0</span></td>
+        </tr>
+    </table>
+
+    <h3 class="section-title">購入商品一覧</h3>
+
+    <div th:if="${#lists.isEmpty(purchasedCartList)}" class="empty-box">
+        購入商品はありません。
+    </div>
+
+    <table th:if="${!#lists.isEmpty(purchasedCartList)}">
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>数量</th>
+                <th>単価（税込）</th>
+                <th>小計</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cart : ${purchasedCartList}">
+                <td th:text="${cart.product != null ? cart.product.productName : '商品名未設定'}">商品名</td>
+                <td th:text="${cart.quantity}">1</td>
+                <td>¥<span th:text="${cart.product != null ? cart.product.taxPrice : 0}">0</span></td>
+                <td>¥<span th:text="${cart.product != null ? cart.product.taxPrice * cart.quantity : 0}">0</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top:20px;">
+        <a th:href="@{/}" class="button-link">TOP画面戻る</a>
+        <a th:href="@{/mypage}" class="button-link">マイページ</a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

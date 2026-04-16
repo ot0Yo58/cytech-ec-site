@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>商品一覧画面</h2>
+
+    <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+
+    <div class="search-condition-box" th:if="${param.keyword != null or param.categoryId != null}">
+        <p><strong>検索結果を表示しています。</strong></p>
+        <p>
+            キーワード：
+            <span th:text="${param.keyword != null and !#lists.isEmpty(param.keyword) ? param.keyword[0] : '指定なし'}">指定なし</span>
+        </p>
+        <p>
+            カテゴリー：
+            <span th:text="${param.categoryId != null and !#lists.isEmpty(param.categoryId) ? param.categoryId[0] : '指定なし'}">指定なし</span>
+        </p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(productList)}" class="empty-box">
+        条件に一致する商品はありません。
+    </div>
+
+    <div class="product-list"
+         th:if="${!#lists.isEmpty(productList)}"
+         style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;">
+
+        <div th:each="product : ${productList}"
+             class="product-card"
+             style="border:1px solid #ddd; padding:16px; border-radius:8px; background-color:#fff;">
+
+            <a th:href="@{/products/{id}(id=${product.id})}">
+                <img th:src="${product.imgPath}" alt="商品画像" style="width:100%; max-width:220px; height:auto;">
+            </a>
+
+            <h3 class="mt-20" th:text="${product.productName}">商品名</h3>
+            <p>メーカー名：<span th:text="${product.companyName}">メーカー名</span></p>
+            <p>カテゴリー：<span th:text="${product.categoryName}">カテゴリー名</span></p>
+            <p>価格：¥<span th:text="${product.price}">0</span></p>
+            <p>税込価格：¥<span th:text="${product.taxPrice}">0</span></p>
+            <p>在庫数：<span th:text="${product.stock}">0</span></p>
+
+            <div class="mt-20">
+                <a th:href="@{/products/{id}(id=${product.id})}" class="button-link">詳細を見る</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

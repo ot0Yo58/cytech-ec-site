@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>カート追加画面</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container" th:if="${product != null}">
+    <h2>カート追加画面</h2>
+
+    <form th:action="@{/cart/add}" th:object="${cartAddForm}" method="post" novalidate>
+
+        <div class="error-box" th:if="${#fields.hasErrors('*')}">
+            <p>入力内容を確認してください。</p>
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <input type="hidden" th:field="*{productId}">
+
+        <div style="display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap;">
+            <div style="flex:2; min-width:300px;">
+                <img th:src="${product.imgPath}" alt="商品画像" style="max-width:320px; width:100%; height:auto;">
+
+                <h3 th:text="${product.productName}">商品名</h3>
+                <p>メーカー名：<span th:text="${product.companyName}">メーカー名</span></p>
+                <p>カテゴリー名：<span th:text="${product.categoryName}">カテゴリー名</span></p>
+                <p>価格：¥<span th:text="${product.price}">0</span></p>
+                <p>税込価格：¥<span th:text="${product.taxPrice}">0</span></p>
+                <p>在庫数：<span th:text="${product.stock}">0</span></p>
+                <p>商品説明：<span th:text="${product.comment}">商品説明</span></p>
+            </div>
+
+            <aside class="summary-box">
+                <h3>追加内容</h3>
+
+                <div class="mb-16">
+                    <label for="quantity">数量</label><br>
+                    <select id="quantity" th:field="*{quantity}">
+                        <option th:each="i : ${#numbers.sequence(1, product.stock > 0 ? product.stock : 1)}"
+                                th:value="${i}"
+                                th:text="${i}">
+                        </option>
+                    </select>
+                    <div class="error-message"
+                         th:if="${#fields.hasErrors('quantity')}"
+                         th:errors="*{quantity}"></div>
+                </div>
+
+                <p>在庫表示：<span th:text="${product.stock > 0 ? '在庫あり' : '在庫なし'}">在庫あり</span></p>
+
+                <div class="mt-20" style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button type="submit" th:disabled="${product.stock == 0}">カートに追加する</button>
+                    <a th:href="@{/cart}" class="button-link">カート内確認</a>
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="button-link">商品詳細へ戻る</a>
+                </div>
+            </aside>
+        </div>
+    </form>
+</div>
+
+<div class="container" th:if="${product == null}">
+    <h2>カート追加画面</h2>
+    <p>商品が見つかりませんでした。</p>
+    <a th:href="@{/products}" class="button-link">商品一覧へ戻る</a>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>お問い合わせ完了</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>お問い合わせ完了</h2>
+
+    <p class="success-message">お問い合わせありがとうございました。</p>
+    <p>以下の内容で受け付けました。</p>
+
+    <table>
+        <tr>
+            <th>お名前</th>
+            <td th:text="${contactForm.name}">山田 太郎</td>
+        </tr>
+        <tr>
+            <th>メールアドレス</th>
+            <td th:text="${contactForm.email}">example@example.com</td>
+        </tr>
+        <tr>
+            <th>お問い合わせ内容</th>
+            <td th:text="${contactForm.content}">お問い合わせ内容</td>
+        </tr>
+    </table>
+
+    <div class="mt-20">
+        <a th:href="@{/}" class="button-link">TOPへ戻る</a>
+        <a th:href="@{/contact}" class="button-link">もう一度お問い合わせする</a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

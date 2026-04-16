@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="siteHeader" class="site-header">
+    <div class="header-inner">
+
+        <div class="header-top-row">
+            <h1 class="site-logo">
+                <a th:href="@{/}">Cytech EC Site</a>
+            </h1>
+
+            <div class="header-user-area">
+                <span sec:authorize="isAuthenticated()" class="login-user">
+                    ようこそ、<strong sec:authentication="name"></strong> さん
+                </span>
+
+                <span sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="logout-form">
+                        <button type="submit" class="logout-button">ログアウト</button>
+                    </form>
+                </span>
+            </div>
+        </div>
+
+        <div class="header-bottom-row">
+            <nav class="site-nav">
+                <a th:href="@{/}">TOP</a>
+                <a th:href="@{/products}">商品一覧</a>
+                <a th:href="@{/cart}">カート</a>
+                <a th:href="@{/contact}">お問い合わせ</a>
+
+                <span sec:authorize="isAuthenticated()">
+                    <a th:href="@{/mypage}">マイページ</a>
+                </span>
+
+                <span sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}">ログイン</a>
+                    <a th:href="@{/register}">新規登録</a>
+                </span>
+            </nav>
+
+            <form th:action="@{/products}" method="get" class="header-search-form">
+                <input type="text"
+                       name="keyword"
+                       placeholder="商品名・説明・メーカー名で検索"
+                       th:value="${param.keyword != null and !#lists.isEmpty(param.keyword) ? param.keyword[0] : ''}">
+
+                <select name="categoryId">
+                    <option value="">全カテゴリ</option>
+                    <option th:each="category : ${headerCategoryList}"
+                            th:value="${category.id}"
+                            th:text="${category.categoryName}"
+                            th:selected="${param.categoryId != null and !#lists.isEmpty(param.categoryId) and param.categoryId[0] == category.id.toString()}">
+                    </option>
+                </select>
+
+                <button type="submit">検索</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>

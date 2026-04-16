@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入入力</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>購入品詳細画面</h2>
+
+    <form th:action="@{/order/confirm}" th:object="${orderForm}" method="post">
+        <table>
+            <tr>
+                <th>名前</th>
+                <td>
+                    <input type="text" th:field="*{name}">
+                    <div class="error-message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>住所</th>
+                <td>
+                    <input type="text" th:field="*{address}">
+                    <div class="error-message" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>アパート名等</th>
+                <td>
+                    <input type="text" th:field="*{apartmentName}">
+                </td>
+            </tr>
+            <tr>
+                <th>カード情報（ダミー）</th>
+                <td>
+                    <input type="text" th:field="*{cardInfo}" placeholder="**** **** **** 1234">
+                    <div class="error-message" th:if="${#fields.hasErrors('cardInfo')}" th:errors="*{cardInfo}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>確認</th>
+                <td>
+                    <label>
+                        <input type="checkbox" th:field="*{confirmed}">
+                        入力内容を確認しました
+                    </label>
+                    <div class="error-message" th:if="${#fields.hasErrors('confirmed')}" th:errors="*{confirmed}"></div>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <button type="submit">確認へ進む</button>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

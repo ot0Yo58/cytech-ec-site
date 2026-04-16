@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TOP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>TOP画面</h2>
+    <p>気になる商品やセールをチェックしましょう。</p>
+
+    <section class="top-section">
+        <h3 class="section-title">お知らせ / NEWS</h3>
+        <div class="news-box">
+            <ul>
+                <li>今月のおすすめセール商品を掲載中です。</li>
+                <li>ヘッダーの検索窓から商品名・カテゴリで検索できます。</li>
+                <li>気になる商品は商品一覧やセール一覧から詳細をご確認ください。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="top-section">
+        <h3 class="section-title">今月のセール商品</h3>
+
+        <div th:if="${#lists.isEmpty(saleItemList)}" class="empty-box">
+            現在表示できるセール商品はありません。
+        </div>
+
+        <div class="sale-grid" th:if="${!#lists.isEmpty(saleItemList)}">
+            <div th:each="saleItem : ${saleItemList}" class="sale-card">
+                <a th:href="@{/products/{id}(id=${saleItem.productId})}">
+                    <img th:src="${saleItem.productImgPath}" alt="セール商品画像" class="sale-image">
+                </a>
+
+                <div class="sale-body">
+                    <h4 th:text="${saleItem.saleName}">セール名</h4>
+                    <p class="sale-product-name" th:text="${saleItem.productName}">商品名</p>
+                    <p th:text="${saleItem.description}">セール説明</p>
+                    <p>会社名：<span th:text="${saleItem.companyName}">会社名</span></p>
+                    <p>割引率：<span th:text="${saleItem.discountRate}">0</span>% OFF</p>
+                    <p>通常価格（税込）：¥<span th:text="${saleItem.originalTaxPrice}">0</span></p>
+                    <p>セール価格（税込）：¥<span th:text="${saleItem.saleTaxPrice}">0</span></p>
+
+                    <div class="mt-20">
+                        <a th:href="@{/products/{id}(id=${saleItem.productId})}" class="button-link">商品詳細へ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="top-section">
+        <h3 class="section-title">カテゴリー一覧</h3>
+
+        <div th:if="${#lists.isEmpty(categoryList)}" class="empty-box">
+            表示できるカテゴリーがありません。
+        </div>
+
+        <div class="category-button-list" th:if="${!#lists.isEmpty(categoryList)}">
+            <a th:each="category : ${categoryList}"
+               th:href="@{/products(categoryId=${category.id})}"
+               class="button-link"
+               th:text="${category.categoryName}">
+                カテゴリー名
+            </a>
+        </div>
+    </section>
+
+    <div class="mt-24">
+        <a th:href="@{/products}" class="button-link">商品一覧を見る</a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

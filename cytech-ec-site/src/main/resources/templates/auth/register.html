@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>ユーザー新規登録</h2>
+
+    <form th:action="@{/register}" th:object="${userForm}" method="post" novalidate>
+
+        <div class="error-box" th:if="${#fields.hasErrors('*')}">
+            <p>入力内容を確認してください。</p>
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th>ユーザー名</th>
+                <td>
+                    <input type="text" th:field="*{userName}">
+                    <div class="error-message" th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>ユーザー名（かな）</th>
+                <td>
+                    <input type="text" th:field="*{userNameKana}" placeholder="みうら とよはる">
+                    <div class="error-message" th:if="${#fields.hasErrors('userNameKana')}" th:errors="*{userNameKana}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>メールアドレス</th>
+                <td>
+                    <input type="email" th:field="*{email}">
+                    <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>電話番号</th>
+                <td>
+                    <input type="text" th:field="*{phone}" placeholder="09012345678">
+                    <div class="error-message" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>住所</th>
+                <td>
+                    <input type="text" th:field="*{userAddress}" placeholder="東京都○○区...">
+                    <div class="error-message" th:if="${#fields.hasErrors('userAddress')}" th:errors="*{userAddress}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>パスワード</th>
+                <td>
+                    <input type="password" th:field="*{password}">
+                    <div class="error-message" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>パスワード（確認用）</th>
+                <td>
+                    <input type="password" th:field="*{passwordConfirm}">
+                    <div class="error-message" th:if="${#fields.hasErrors('passwordConfirm')}" th:errors="*{passwordConfirm}"></div>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <button type="submit">登録</button>
+            <a th:href="@{/login}" class="button-link">戻る</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

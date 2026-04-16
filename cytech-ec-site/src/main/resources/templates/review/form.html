@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>口コミ投稿</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>口コミ投稿画面</h2>
+
+    <form th:action="@{/reviews}" th:object="${reviewForm}" method="post">
+        <input type="hidden" th:field="*{productId}">
+
+        <table>
+            <tr>
+                <th>ユーザー名（任意）</th>
+                <td>
+                    <input type="text" th:field="*{dummyUserName}">
+                    <div class="error-message" th:if="${#fields.hasErrors('dummyUserName')}" th:errors="*{dummyUserName}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>メールアドレス</th>
+                <td>
+                    <input type="email" th:field="*{email}">
+                    <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>評価（1〜5）</th>
+                <td>
+                    <select th:field="*{rating}">
+                        <option value="">選択してください</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <div class="error-message" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>コメント</th>
+                <td>
+                    <textarea th:field="*{comment}" rows="5" cols="50" maxlength="300"></textarea>
+                    <div class="error-message" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>画像</th>
+                <td>
+                    <input type="text" th:field="*{reviewImgPath}" placeholder="/img/review-sample.jpg">
+                    <div class="error-message" th:if="${#fields.hasErrors('reviewImgPath')}" th:errors="*{reviewImgPath}"></div>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top:20px;">
+            <button type="submit">投稿</button>
+            <a th:href="@{/products/{id}(id=${reviewForm.productId})}" class="button-link">戻る</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

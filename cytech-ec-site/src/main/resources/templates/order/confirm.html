@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入確認</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>購入確認画面</h2>
+
+    <table>
+        <tr>
+            <th>名前</th>
+            <td th:text="${orderForm.name}">名前</td>
+        </tr>
+        <tr>
+            <th>住所</th>
+            <td th:text="${orderForm.address}">住所</td>
+        </tr>
+        <tr>
+            <th>アパート名</th>
+            <td th:text="${orderForm.apartmentName}">アパート名</td>
+        </tr>
+        <tr>
+            <th>カード情報</th>
+            <td th:text="${orderForm.cardInfo}">カード情報</td>
+        </tr>
+        <tr>
+            <th>合計金額</th>
+            <td>¥<span th:text="${orderForm.totalAmount}">0</span></td>
+        </tr>
+    </table>
+
+    <form th:action="@{/order/complete}" method="post" style="margin-top:20px;">
+        <input type="hidden" name="name" th:value="${orderForm.name}">
+        <input type="hidden" name="address" th:value="${orderForm.address}">
+        <input type="hidden" name="apartmentName" th:value="${orderForm.apartmentName}">
+        <input type="hidden" name="cardInfo" th:value="${orderForm.cardInfo}">
+        <input type="hidden" name="confirmed" th:value="${orderForm.confirmed}">
+        <input type="hidden" name="totalAmount" th:value="${orderForm.totalAmount}">
+
+        <button type="submit">購入を確定する</button>
+        <a th:href="@{/order/input}" class="button-link">編集する</a>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

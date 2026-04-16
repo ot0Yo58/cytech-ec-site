@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイページ</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>マイページ</h2>
+
+    <table>
+        <tr>
+            <th>ユーザー名</th>
+            <td th:text="${user != null ? user.userName : ''}">ユーザー名</td>
+        </tr>
+        <tr>
+            <th>ユーザー名（かな）</th>
+            <td th:text="${user != null ? user.userNameKana : ''}">かな</td>
+        </tr>
+        <tr>
+            <th>メールアドレス</th>
+            <td th:text="${user != null ? user.email : ''}">mail@example.com</td>
+        </tr>
+        <tr>
+            <th>電話番号</th>
+            <td th:text="${user != null ? user.phone : ''}">09000000000</td>
+        </tr>
+        <tr>
+            <th>住所</th>
+            <td th:text="${user != null ? user.userAddress : ''}">住所</td>
+        </tr>
+    </table>
+
+    <h2 class="section-title">購入履歴</h2>
+
+    <div th:if="${#lists.isEmpty(orderList)}" class="empty-box">
+        購入履歴はまだありません。
+    </div>
+
+    <div th:each="order : ${orderList}" class="history-card">
+        <h3>注文番号：<span th:text="${order.id}">1</span></h3>
+
+        <div class="history-meta">
+            <div>
+                注文日時：
+                <span th:text="${#temporals.format(order.createdAt, 'yyyy/MM/dd HH:mm')}">2026/04/16 12:00</span>
+            </div>
+            <div>
+                注文状況：
+                <span th:text="${order.status}">受付済み</span>
+            </div>
+            <div>
+                合計金額：
+                ¥<span th:text="${order.totalAmount}">0</span>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>単価（税込）</th>
+                    <th>小計</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${orderItemsMap[order.id]}">
+                    <td th:text="${productMap[item.productId] != null ? productMap[item.productId].productName : '商品情報なし'}">商品名</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td>¥<span th:text="${item.price}">0</span></td>
+                    <td>¥<span th:text="${item.price * item.quantity}">0</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>
