@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import org.springframework.web.multipart.MultipartFile;
+
 public class ProductManageForm {
 
     @NotBlank(message = "商品名を入力してください。")
@@ -22,9 +24,12 @@ public class ProductManageForm {
     @NotBlank(message = "商品説明を入力してください。")
     private String comment;
 
-    @NotBlank(message = "商品画像パスを入力してください。")
-    @Size(max = 255, message = "商品画像パスは255文字以内で入力してください。")
+    @Size(max = 255, message = "商品画像パスは255文字以内で設定してください。")
     private String imgPath;
+
+    private String currentImgPath;
+
+    private MultipartFile imageFile;
 
     @NotNull(message = "メーカーを選択してください。")
     private Integer companyId;
@@ -72,6 +77,22 @@ public class ProductManageForm {
 
     public void setImgPath(String imgPath) {
         this.imgPath = imgPath;
+    }
+
+    public String getCurrentImgPath() {
+        return currentImgPath;
+    }
+
+    public void setCurrentImgPath(String currentImgPath) {
+        this.currentImgPath = currentImgPath;
+    }
+
+    public MultipartFile getImageFile() {
+        return imageFile;
+    }
+
+    public void setImageFile(MultipartFile imageFile) {
+        this.imageFile = imageFile;
     }
 
     public Integer getCompanyId() {

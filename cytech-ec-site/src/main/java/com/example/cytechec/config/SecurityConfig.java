@@ -34,7 +34,8 @@ public class SecurityConfig {
                     "/error",
                     "/css/**",
                     "/js/**",
-                    "/img/**"
+                    "/img/**",
+                    "/uploads/**"
                 ).permitAll()
                 .anyRequest().authenticated()
             )

@@ -132,6 +132,7 @@ public class ProductService {
         form.setStock(product.getStock());
         form.setComment(product.getComment());
         form.setImgPath(product.getImgPath());
+        form.setCurrentImgPath(product.getImgPath());
         form.setCompanyId(product.getCompanyId());
         form.setCategoryId(product.getCategoryId());
         form.setIncludeTax(product.getIncludeTax() != null ? product.getIncludeTax() : 1);
@@ -143,7 +144,13 @@ public class ProductService {
         product.setPrice(form.getPrice());
         product.setStock(form.getStock());
         product.setComment(form.getComment());
-        product.setImgPath(form.getImgPath());
+
+        if (form.getImgPath() == null || form.getImgPath().isBlank()) {
+            product.setImgPath("/img/no-image.svg");
+        } else {
+            product.setImgPath(form.getImgPath());
+        }
+
         product.setCompanyId(form.getCompanyId());
         product.setCategoryId(form.getCategoryId());
         product.setIncludeTax(form.getIncludeTax());

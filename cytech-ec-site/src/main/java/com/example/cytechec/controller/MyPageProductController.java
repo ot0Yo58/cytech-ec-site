@@ -1,9 +1,19 @@
 package com.example.cytechec.controller;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.security.Principal;
+import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
 
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -11,6 +21,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.cytechec.dto.ProductManageForm;
@@ -22,8 +33,15 @@ import com.example.cytechec.service.UserService;
 @Controller
 public class MyPageProductController {
 
+    private static final String DEFAULT_IMAGE_PATH = "/img/no-image.svg";
+    private static final Set<String> ALLOWED_EXTENSIONS =
+            Set.of("jpg", "jpeg", "png", "gif", "webp", "svg");
+
     private final ProductService productService;
     private final UserService userService;
+
+    @Value("${app.upload-dir:uploads}")
+    private String uploadDir;
 
     public MyPageProductController(ProductService productService, UserService userService) {
         this.productService = productService;
@@ -41,6 +59,7 @@ public class MyPageProductController {
     public String createForm(Model model) {
         ProductManageForm productForm = new ProductManageForm();
         productForm.setIncludeTax(1);
+        productForm.setCurrentImgPath(DEFAULT_IMAGE_PATH);
         setFormCommonAttributes(model, productForm, true, null);
         return "mypage/product-form";
     }
@@ -51,6 +70,8 @@ public class MyPageProductController {
                          Model model,
                          Principal principal,
                          RedirectAttributes redirectAttributes) {
+
+        prepareImagePath(productForm, bindingResult);
 
         if (bindingResult.hasErrors()) {
             setFormCommonAttributes(model, productForm, true, null);
@@ -78,6 +99,10 @@ public class MyPageProductController {
         }
 
         ProductManageForm productForm = productService.toManageForm(product);
+        if (productForm.getCurrentImgPath() == null || productForm.getCurrentImgPath().isBlank()) {
+            productForm.setCurrentImgPath(DEFAULT_IMAGE_PATH);
+        }
+
         setFormCommonAttributes(model, productForm, false, id);
         return "mypage/product-form";
     }
@@ -89,6 +114,8 @@ public class MyPageProductController {
                          Model model,
                          Principal principal,
                          RedirectAttributes redirectAttributes) {
+
+        prepareImagePath(productForm, bindingResult);
 
         if (bindingResult.hasErrors()) {
             setFormCommonAttributes(model, productForm, false, id);
@@ -134,5 +161,59 @@ public class MyPageProductController {
         model.addAttribute("isNew", isNew);
         model.addAttribute("productId", productId);
         model.addAttribute("formAction", isNew ? "/mypage/products" : "/mypage/products/" + productId);
+    }
+
+    private void prepareImagePath(ProductManageForm productForm, BindingResult bindingResult) {
+        MultipartFile imageFile = productForm.getImageFile();
+
+        if (imageFile != null && !imageFile.isEmpty()) {
+            String originalFilename = imageFile.getOriginalFilename();
+            String extension = getExtension(originalFilename);
+
+            if (extension == null || !ALLOWED_EXTENSIONS.contains(extension)) {
+                bindingResult.rejectValue("imageFile", "invalid.imageFile",
+                        "画像ファイルは jpg / jpeg / png / gif / webp / svg のみアップロードできます。");
+                return;
+            }
+
+            try {
+                String uploadedPath = saveImageFile(imageFile, extension);
+                productForm.setImgPath(uploadedPath);
+                productForm.setCurrentImgPath(uploadedPath);
+            } catch (IOException e) {
+                bindingResult.rejectValue("imageFile", "upload.failed",
+                        "画像のアップロードに失敗しました。もう一度お試しください。");
+            }
+            return;
+        }
+
+        if (productForm.getCurrentImgPath() != null && !productForm.getCurrentImgPath().isBlank()) {
+            productForm.setImgPath(productForm.getCurrentImgPath());
+        } else {
+            productForm.setImgPath(DEFAULT_IMAGE_PATH);
+            productForm.setCurrentImgPath(DEFAULT_IMAGE_PATH);
+        }
+    }
+
+    private String saveImageFile(MultipartFile imageFile, String extension) throws IOException {
+        Path uploadPath = Paths.get(uploadDir, "products").toAbsolutePath().normalize();
+        Files.createDirectories(uploadPath);
+
+        String fileName = UUID.randomUUID().toString() + "." + extension.toLowerCase(Locale.ROOT);
+        Path targetPath = uploadPath.resolve(fileName);
+
+        try (InputStream inputStream = imageFile.getInputStream()) {
+            Files.copy(inputStream, targetPath, StandardCopyOption.REPLACE_EXISTING);
+        }
+
+        return "/uploads/products/" + fileName;
+    }
+
+    private String getExtension(String fileName) {
+        if (fileName == null || fileName.isBlank() || !fileName.contains(".")) {
+            return null;
+        }
+
+        return fileName.substring(fileName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
     }
 }
