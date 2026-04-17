@@ -1,6 +1,7 @@
 package com.example.cytechec.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -31,4 +32,8 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
         ORDER BY p.product_id ASC
         """, nativeQuery = true)
     List<Product> searchProducts(String keyword, Integer categoryId);
+
+    List<Product> findByUserIdOrderByUpdatedAtDesc(Integer userId);
+
+    Optional<Product> findByIdAndUserId(Integer id, Integer userId);
 }

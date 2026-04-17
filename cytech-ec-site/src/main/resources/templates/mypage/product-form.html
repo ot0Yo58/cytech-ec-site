@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isNew} ? '商品登録' : '商品編集'">商品フォーム</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2 th:text="${isNew} ? '商品登録' : '商品編集'">商品フォーム</h2>
+
+    <div th:if="${#fields.hasErrors()}" class="error-box">
+        <p>入力内容を確認してください。</p>
+    </div>
+
+    <form th:object="${productForm}"
+          th:action="${formAction}"
+          method="post">
+
+        <table>
+            <tr>
+                <th>商品名</th>
+                <td>
+                    <input type="text" th:field="*{productName}">
+                    <div class="error-message" th:errors="*{productName}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>価格</th>
+                <td>
+                    <input type="number" th:field="*{price}" min="1">
+                    <div class="error-message" th:errors="*{price}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>在庫数</th>
+                <td>
+                    <input type="number" th:field="*{stock}" min="0">
+                    <div class="error-message" th:errors="*{stock}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>商品説明</th>
+                <td>
+                    <textarea th:field="*{comment}" rows="6"></textarea>
+                    <div class="error-message" th:errors="*{comment}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>商品画像パス</th>
+                <td>
+                    <input type="text" th:field="*{imgPath}" placeholder="/img/sample1.jpg または https://...">
+                    <div class="error-message" th:errors="*{imgPath}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>メーカー</th>
+                <td>
+                    <select th:field="*{companyId}">
+                        <option value="">選択してください</option>
+                        <option th:each="company : ${companyList}"
+                                th:value="${company.id}"
+                                th:text="${company.companyName}">
+                            メーカー名
+                        </option>
+                    </select>
+                    <div class="error-message" th:errors="*{companyId}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>カテゴリ</th>
+                <td>
+                    <select th:field="*{categoryId}">
+                        <option value="">未選択</option>
+                        <option th:each="category : ${categoryList}"
+                                th:value="${category.id}"
+                                th:text="${category.categoryName}">
+                            カテゴリ名
+                        </option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th>税込設定</th>
+                <td>
+                    <select th:field="*{includeTax}">
+                        <option value="1">税込</option>
+                        <option value="0">税抜</option>
+                    </select>
+                    <div class="error-message" th:errors="*{includeTax}"></div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="action-row mt-24">
+            <a th:href="@{/mypage/products}" class="button-link secondary-button">戻る</a>
+            <button type="submit" th:text="${isNew} ? '登録する' : '更新する'">保存</button>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

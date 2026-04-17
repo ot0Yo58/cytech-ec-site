@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${formTitle}">商品フォーム</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2 th:text="${formTitle}">商品フォーム</h2>
+
+    <form th:action="@{${formAction}}" th:object="${productForm}" method="post" novalidate>
+        <div class="error-box" th:if="${#fields.hasErrors('*')}">
+            <p>入力内容を確認してください。</p>
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th>商品名</th>
+                <td>
+                    <input type="text" th:field="*{productName}">
+                    <div class="error-message" th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>価格</th>
+                <td>
+                    <input type="number" th:field="*{price}" min="1">
+                    <div class="error-message" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>在庫数</th>
+                <td>
+                    <input type="number" th:field="*{stock}" min="0">
+                    <div class="error-message" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>商品説明</th>
+                <td>
+                    <textarea th:field="*{comment}" rows="6"></textarea>
+                    <div class="error-message" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>画像パス</th>
+                <td>
+                    <input type="text" th:field="*{imgPath}" placeholder="/img/sample1.jpg">
+                    <div class="error-message" th:if="${#fields.hasErrors('imgPath')}" th:errors="*{imgPath}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>会社</th>
+                <td>
+                    <select th:field="*{companyId}">
+                        <option value="">選択してください</option>
+                        <option th:each="company : ${companyList}"
+                                th:value="${company.id}"
+                                th:text="${company.companyName}">
+                        </option>
+                    </select>
+                    <div class="error-message" th:if="${#fields.hasErrors('companyId')}" th:errors="*{companyId}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>カテゴリー</th>
+                <td>
+                    <select th:field="*{categoryId}">
+                        <option value="">選択してください</option>
+                        <option th:each="category : ${categoryList}"
+                                th:value="${category.id}"
+                                th:text="${category.categoryName}">
+                        </option>
+                    </select>
+                    <div class="error-message" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>税込フラグ</th>
+                <td>
+                    <select th:field="*{includeTax}">
+                        <option value="">選択してください</option>
+                        <option value="1">税込</option>
+                        <option value="0">税抜</option>
+                    </select>
+                    <div class="error-message" th:if="${#fields.hasErrors('includeTax')}" th:errors="*{includeTax}"></div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="mt-20" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="submit" th:text="${isEdit} ? '更新する' : '登録する'">保存</button>
+            <a th:href="@{/products}" class="button-link">商品一覧へ戻る</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

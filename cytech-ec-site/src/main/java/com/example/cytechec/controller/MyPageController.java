@@ -37,6 +37,7 @@ public class MyPageController {
         model.addAttribute("user", loginUser);
 
         List<Order> orderList = orderService.findByUserId(loginUser.getId());
+        List<Product> myProductList = productService.findByUserId(loginUser.getId());
 
         Map<Integer, List<OrderItem>> orderItemsMap = new LinkedHashMap<>();
         Map<Integer, Product> productMap = new HashMap<>();
@@ -56,6 +57,7 @@ public class MyPageController {
         model.addAttribute("orderList", orderList);
         model.addAttribute("orderItemsMap", orderItemsMap);
         model.addAttribute("productMap", productMap);
+        model.addAttribute("myProductList", myProductList);
 
         return "mypage/index";
     }

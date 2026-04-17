@@ -20,6 +20,7 @@
 
             <h3 th:text="${product.productName}">商品名</h3>
             <p>メーカー名：<span th:text="${product.companyName}">メーカー</span></p>
+            <p>出品者：<span th:text="${product.sellerUserName}">出品者</span></p>
             <p>カテゴリー名：<span th:text="${product.categoryName}">カテゴリー</span></p>
             <p>価格：¥<span th:text="${product.price}">0</span></p>
             <p>税込価格：¥<span th:text="${product.taxPrice}">0</span></p>

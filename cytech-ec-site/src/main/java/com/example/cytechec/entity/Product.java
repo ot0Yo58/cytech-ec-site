@@ -48,6 +48,9 @@ public class Product {
     @Column(name = "include_tax", nullable = false)
     private Integer includeTax;
 
+    @Column(name = "user_id")
+    private Integer userId;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
@@ -60,13 +63,16 @@ public class Product {
     @Transient
     private String categoryName;
 
+    @Transient
+    private String sellerUserName;
+
     @PrePersist
     public void onCreate() {
         LocalDateTime now = LocalDateTime.now();
         this.createdAt = now;
         this.updatedAt = now;
 
-        if (this.taxPrice == null && this.price != null) {
+        if (this.price != null) {
             this.taxPrice = (int) Math.floor(this.price * 1.1);
         }
         if (this.includeTax == null) {
@@ -77,8 +83,11 @@ public class Product {
     @PreUpdate
     public void onUpdate() {
         this.updatedAt = LocalDateTime.now();
-        if (this.taxPrice == null && this.price != null) {
+        if (this.price != null) {
             this.taxPrice = (int) Math.floor(this.price * 1.1);
+        }
+        if (this.includeTax == null) {
+            this.includeTax = 1;
         }
     }
 
@@ -107,7 +116,7 @@ public class Product {
     }
 
     public Integer getTaxPrice() {
-        if (taxPrice == null && price != null) {
+        if (price != null) {
             return (int) Math.floor(price * 1.1);
         }
         return taxPrice;
@@ -165,6 +174,14 @@ public class Product {
         this.includeTax = includeTax;
     }
 
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -195,6 +212,14 @@ public class Product {
 
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
+    }
+
+    public String getSellerUserName() {
+        return sellerUserName != null ? sellerUserName : "出品者未設定";
+    }
+
+    public void setSellerUserName(String sellerUserName) {
+        this.sellerUserName = sellerUserName;
     }
 
     // 既存コード互換用

@@ -35,6 +35,19 @@
         </tr>
     </table>
 
+    <h2 class="section-title">出品管理</h2>
+    <div class="mypage-menu-box">
+        <p>
+            現在の出品商品数：
+            <strong th:text="${myProductList != null ? #lists.size(myProductList) : 0}">0</strong>
+            件
+        </p>
+        <div class="action-row">
+            <a th:href="@{/mypage/products}" class="button-link">出品一覧へ</a>
+            <a th:href="@{/mypage/products/new}" class="button-link">商品を登録する</a>
+        </div>
+    </div>
+
     <h2 class="section-title">購入履歴</h2>
 
     <div th:if="${#lists.isEmpty(orderList)}" class="empty-box">

@@ -11,4 +11,6 @@ import com.example.cytechec.entity.OrderItem;
 public interface OrderItemRepository extends JpaRepository<OrderItem, Integer> {
 
     List<OrderItem> findByOrderIdOrderByIdAsc(Integer orderId);
+
+    long countByProductId(Integer productId);
 }

@@ -13,4 +13,6 @@ public interface CartRepository extends JpaRepository<Cart, Integer> {
     List<Cart> findByUserId(Integer userId);
 
     Cart findByUserIdAndProductId(Integer userId, Integer productId);
+
+    long countByProductId(Integer productId);
 }

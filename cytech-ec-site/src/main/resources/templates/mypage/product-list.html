@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>出品一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h2>出品一覧</h2>
+
+    <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="error-box"><p th:text="${errorMessage}">エラー</p></div>
+
+    <div class="action-row mb-24">
+        <a th:href="@{/mypage}" class="button-link">マイページへ戻る</a>
+        <a th:href="@{/mypage/products/new}" class="button-link">新規商品登録</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(productList)}" class="empty-box">
+        まだ出品商品はありません。
+    </div>
+
+    <table th:if="${!#lists.isEmpty(productList)}">
+        <thead>
+            <tr>
+                <th>商品名</th>
+                <th>メーカー名</th>
+                <th>カテゴリ</th>
+                <th>価格</th>
+                <th>在庫数</th>
+                <th>更新日時</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="product : ${productList}">
+                <td>
+                    <div class="manage-product-name" th:text="${product.productName}">商品名</div>
+                    <div class="manage-product-comment" th:text="${product.comment}">説明</div>
+                </td>
+                <td th:text="${product.companyName}">メーカー名</td>
+                <td th:text="${product.categoryName}">カテゴリ</td>
+                <td>¥<span th:text="${product.price}">0</span></td>
+                <td th:text="${product.stock}">0</td>
+                <td th:text="${#temporals.format(product.updatedAt, 'yyyy/MM/dd HH:mm')}">2026/04/17 12:00</td>
+                <td>
+                    <div class="action-row vertical-on-small">
+                        <a th:href="@{/products/{id}(id=${product.id})}" class="button-link secondary-button">詳細</a>
+                        <a th:href="@{/mypage/products/{id}/edit(id=${product.id})}" class="button-link">編集</a>
+                        <form th:action="@{/mypage/products/{id}/delete(id=${product.id})}" method="post" class="inline-form"
+                              onsubmit="return confirm('この商品を削除します。よろしいですか？');">
+                            <button type="submit" class="danger-button">削除</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+</html>

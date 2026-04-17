@@ -11,4 +11,6 @@ import com.example.cytechec.entity.Review;
 public interface ReviewRepository extends JpaRepository<Review, Integer> {
 
     List<Review> findByProductId(Integer productId);
+
+    long countByProductId(Integer productId);
 }
